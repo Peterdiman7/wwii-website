@@ -3,11 +3,11 @@ import { createRouter as createVueRouter, createWebHistory } from "vue-router"
 import HomePageView from "@/views/HomePageView.vue"
 import AxisView from "@/views/AxisView.vue"
 import AlliesView from "@/views/AlliesView.vue"
-import AxisDetailsView from "@/views/AxisDetailsView.vue"
-import AxisFiguresView from "@/views/AxisFiguresView.vue"
-import AxisVehiclesView from "@/views/AxisVehiclesView.vue"
-import AxisWeaponsView from "@/views/AxisWeaponsView.vue"
-import AxisBattlesView from "@/views/AxisBattlesView.vue"
+import SideDetailsView from "@/views/SideDetailsView.vue"
+import FiguresView from "@/views/FiguresView.vue"
+import VehiclesView from "@/views/VehiclesView.vue"
+import WeaponsView from "@/views/WeaponsView.vue"
+import BattlesView from "@/views/BattlesView.vue"
 import AdminView from "@/views/AdminView.vue"
 
 const createRouter = () => {
@@ -27,27 +27,27 @@ const createRouter = () => {
             {
                 path: "/axis/:id",
                 name: "axis-details",
-                component: AxisDetailsView,
+                component: SideDetailsView,
             },
             {
-                path: "/axis/:id/figures",
-                name: "axis-figures",
-                component: AxisFiguresView,
+                path: "/:side/:id/figures",
+                name: "figures",
+                component: FiguresView,
             },
             {
-                path: "/axis/:id/vehicles",
-                name: "axis-vehicles",
-                component: AxisVehiclesView,
+                path: "/:side/:id/vehicles",
+                name: "vehicles",
+                component: VehiclesView,
             },
             {
-                path: "/axis/:id/weapons",
-                name: "axis-weapons",
-                component: AxisWeaponsView,
+                path: "/:side/:id/weapons",
+                name: "weapons",
+                component: WeaponsView,
             },
             {
-                path: "/axis/:id/battles",
-                name: "axis-battles",
-                component: AxisBattlesView,
+                path: "/:side/:id/battles",
+                name: "battles",
+                component: BattlesView,
             },
             {
                 path: "/allies",
@@ -58,6 +58,11 @@ const createRouter = () => {
                 path: "/admin",
                 name: "admin",
                 component: AdminView,
+            },
+            {
+                path: "/allies/:id",
+                name: "allies-details",
+                component: SideDetailsView,
             },
         ],
     })

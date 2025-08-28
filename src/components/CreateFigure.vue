@@ -6,16 +6,16 @@
             <FormDropdown v-model:selected-item="formData.side" :items="chartPeriods" />
             <input v-model="formData.imgUrl" type="text" placeholder="Image url:" />
             <FormDropdown v-model:selected-item="formData.countryId" :items="countries" />
-            <button @click="submitFigure" class="btn-submit">Запиши</button>
+            <button @click="submitFigure" :class="extractCssClass('btn-submit', $style)">Запиши</button>
         </div>
-        <div class="figures-grid">
-            <div v-for="figure in figuresData" :key="figure.id" class="figure-card">
-                <img :src="figure.imgUrl" :alt="figure.name" class="figure-img" />
+        <div :class="extractCssClass('figures-grid', $style)">
+            <div v-for="figure in figuresData" :key="figure.id" :class="extractCssClass('figure-card', $style)">
+                <img :src="figure.imgUrl" :alt="figure.name" :class="extractCssClass('figure-img', $style)" />
                 <h4>{{ figure.name }}</h4>
-                <p>{{ figure.description }}</p>
+                <p :class="extractCssClass('description', $style)">{{ figure.description }}</p>
                 <p>Side: {{ figure.side }}</p>
                 <p>Country ID: {{ figure.countryId }}</p>
-                <button @click="deleteFigure(figure.id)" class="btn-delete">Delete</button>
+                <button @click="deleteFigure(figure.id)" :class="extractCssClass('btn-delete', $style)">Delete</button>
             </div>
         </div>
     </div>
@@ -24,6 +24,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import FormDropdown from './FormDropdown.vue'
+import { extractCssClass } from '@/utils'
 
 const API_BASE = 'https://ww2-zakd.onrender.com/api'
 const responseData = ref([])
@@ -72,7 +73,6 @@ const countries = computed(() =>
     }))
 )
 
-// Create figure
 const submitFigure = async () => {
     try {
         const response = await fetch(`${API_BASE}/figures`, {
@@ -113,13 +113,19 @@ const deleteFigure = async (id: number) => {
 }
 </script>
 
-<style scoped>
+<style lang="scss" module>
 .form-box {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
-
+.description {
+    display: -webkit-box;
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
 input {
     border: 1px solid white;
     color: wheat;

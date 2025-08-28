@@ -2,7 +2,7 @@
     <div :class="extractCssClass('content-wrapper', $style)">
         <div :class="extractCssClass('country-cards-wrapper', $style)">
             <div v-for="country in countries">
-                <div @click="router.push({ name: 'axis-details', params: { id: country.id } })"
+                <div @click="router.push({ name: 'allies-details', params: { id: country.id } })"
                     :class="extractCssClass('country-cards-wrapper--card', $style)">
                     <img :class="extractCssClass('img', $style)" :src="country.img" :alt="country.name">
                     <div :class="extractCssClass('overlay', $style)"></div>
