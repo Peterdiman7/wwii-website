@@ -60,7 +60,7 @@ const formData = reactive({
     countryId: 16,
 })
 
-const sides: Array<string> = ['AXIS', 'ALLIES', 'NEUTRAL']
+const sides: Array<string> = ['AXIS', 'ALLIES', 'NEUTRAL', 'COLLABORATOR']
 const chartPeriods = sides.map((side) => ({
     title: side,
     value: side,

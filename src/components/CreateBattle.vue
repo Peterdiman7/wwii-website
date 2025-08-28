@@ -76,7 +76,7 @@
           <h4 class="card-title">{{ b.name }}</h4>
           <p class="card-desc">{{ b.location }}</p>
           <div class="card-meta">
-            <span class="pill">Countries: {{ b.countryIds?.length || 0 }}</span>
+            <span class="pill">Countries: {{ b.countries?.length || 0 }}</span>
             <span class="muted">ID: {{ b.id }}</span>
           </div>
         </div>

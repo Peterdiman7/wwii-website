@@ -53,13 +53,11 @@ const tabs = [
 ]
 const activeTab = ref<'figures' | 'vehicles' | 'countries' | 'weapons' | 'battles'>('figures')
 
-/** VEHICLE TYPES — matches your enum */
 const vehicleTypes = [
-    'LIGHT_TANK', 'MEDIUM_TANK', 'HEAVY_TANK', 'TANK_DESTROYER', 'SELF_PROPELLED_GUN',
-    'ARMORED_CAR', 'HALF_TRACK', 'TRUCK', 'UTILITY_CAR', 'MOTORCYCLE', 'AMPHIBIOUS_VEHICLE', 'ENGINEERING_VEHICLE'
+    'LIGHT_TANK', 'MEDIUM_TANK', 'HEAVY_TANK', 'TANK_DESTROYER', 'SELF_PROPELLED_GUN', 'ARMORED_CAR',
+    'HALF_TRACK', 'TRUCK', 'UTILITY_CAR', 'MOTORCYCLE', 'AMPHIBIOUS_VEHICLE', 'ENGINEERING_VEHICLE', 'AIRCRAFT'
 ]
 
-/** Forms state */
 const figure = reactive<any>({
     name: '', side: '', description: '', imgUrl: '', countryId: undefined, extras: []
 })
